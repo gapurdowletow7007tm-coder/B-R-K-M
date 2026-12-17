@@ -1,4 +1,3 @@
-
 name: Build Debug APK
 
 on:
@@ -28,11 +27,15 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build Debug APK
-        working-directory: 365GunBirikdiris
-        run: gradle assembleDebug
+        run: |
+          PROJECT_DIR=$(dirname "$(find . -name "settings.gradle.kts" | head -n 1)")
+          echo "Proje klasörü: $PROJECT_DIR"
+          cd "$PROJECT_DIR"
+          gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: 365GunBirikdiris-APK
-          path: 365GunBirikdiris/app/build/outputs/apk/debug/app-debug.apk
+          path: "**/app/build/outputs/apk/debug/app-debug.apk"
+    

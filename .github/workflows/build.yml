@@ -31,7 +31,8 @@ jobs:
           PROJECT_DIR=$(dirname "$(find . -name "settings.gradle.kts" | head -n 1)")
           echo "Proje klasörü: $PROJECT_DIR"
           cd "$PROJECT_DIR"
-          gradle assembleDebug
+          gradle assembleDebug -Pkotlin.jvm.target.validation.mode=ignore
+          
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

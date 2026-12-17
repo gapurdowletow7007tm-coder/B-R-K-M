@@ -1,5 +1,20 @@
 name: Build Debug APK
-
+        run: |
+          PROJECT_DIR=$(dirname "$(find . -name "settings.gradle*" | head -n 1)")
+          echo "Bulunan klasör: $PROJECT_DIR"
+          cd "$PROJECT_DIR"
+          echo "" >> gradle.properties
+          echo "kotlin.jvm.target.validation.mode=ignore" >> gradle.properties
+          gradle :app:assembleDebug
+      - name: Build Debug APK
+        run: |
+          PROJECT_DIR=$(dirname "$(find . -name "settings.gradle*" | head -n 1)")
+          echo "Bulunan klasör: $PROJECT_DIR"
+          cd "$PROJECT_DIR"
+          echo "" >> gradle.properties
+          echo "kotlin.jvm.target.validation.mode=ignore" >> gradle.properties
+          gradle :app:assembleDebug
+          
 on:
   workflow_dispatch:
   push:

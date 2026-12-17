@@ -1,3 +1,4 @@
+
 name: Build Debug APK
 
 on:
@@ -8,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -26,17 +28,35 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build Debug APK
+      - name: Find Android project and build APK
         run: |
-          PROJECT_DIR=$(dirname "$(find . -name "settings.gradle*" | head -n 1)")
-          echo "Bulunan klasör: $PROJECT_DIR"
+          set -euo pipefail
+
+          APP_BUILD_FILE=$(find . -type f \( \
+            -path '*/app/build.gradle' -o \
+            -path '*/app/build.gradle.kts' \
+          \) -print -quit)
+
+          if [ -z "$APP_BUILD_FILE" ]; then
+            echo "ERROR: app/build.gradle(.kts) not found!"
+            exit 1
+          fi
+
+          PROJECT_DIR="$(dirname "$(dirname "$APP_BUILD_FILE")")"
+
+          echo "Android project: $PROJECT_DIR"
+
           cd "$PROJECT_DIR"
-          echo "" >> gradle.properties
+
           echo "kotlin.jvm.target.validation.mode=ignore" >> gradle.properties
-          gradle :app:assembleDebug
+
+          gradle --no-daemon :app:assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: 365GunBirikdiris-APK
           path: "**/app/build/outputs/apk/debug/app-debug.apk"
+          if-no-files-found: error
+
+          

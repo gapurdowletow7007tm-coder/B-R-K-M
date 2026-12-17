@@ -1,20 +1,5 @@
 name: Build Debug APK
-        run: |
-          PROJECT_DIR=$(dirname "$(find . -name "settings.gradle*" | head -n 1)")
-          echo "Bulunan klasör: $PROJECT_DIR"
-          cd "$PROJECT_DIR"
-          echo "" >> gradle.properties
-          echo "kotlin.jvm.target.validation.mode=ignore" >> gradle.properties
-          gradle :app:assembleDebug
-      - name: Build Debug APK
-        run: |
-          PROJECT_DIR=$(dirname "$(find . -name "settings.gradle*" | head -n 1)")
-          echo "Bulunan klasör: $PROJECT_DIR"
-          cd "$PROJECT_DIR"
-          echo "" >> gradle.properties
-          echo "kotlin.jvm.target.validation.mode=ignore" >> gradle.properties
-          gradle :app:assembleDebug
-          
+
 on:
   workflow_dispatch:
   push:
@@ -43,10 +28,12 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          PROJECT_DIR=$(dirname "$(find . -name "settings.gradle.kts" | head -n 1)")
-          echo "kotlin.jvm.target.validation.mode=ignore" >> "$PROJECT_DIR/gradle.properties"
+          PROJECT_DIR=$(dirname "$(find . -name "settings.gradle*" | head -n 1)")
+          echo "Bulunan klasör: $PROJECT_DIR"
           cd "$PROJECT_DIR"
-          gradle assembleDebug
+          echo "" >> gradle.properties
+          echo "kotlin.jvm.target.validation.mode=ignore" >> gradle.properties
+          gradle :app:assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
